@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>يوسف المهدي | مطور ويب إبداعي</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome للايقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #0a192f;
+            --secondary-color: #112240;
+            --accent-color: #64ffda;
+            --text-primary: #ccd6f6;
+            --text-secondary: #8892b0;
+            --gradient-primary: linear-gradient(135deg, #64ffda 0%, #4facfe 100%);
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --nav-bg: rgba(10, 25, 47, 0.95);
+            --transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+            --shadow: 0 10px 30px -10px rgba(2, 12, 27, 0.7);
+        }
+        
+        * {
+            font-family: 'Cairo', 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: var(--primary-color);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--secondary-color);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-color);
+            border-radius: 5px;
+        }
+        
+        /* الهيدر - تواصل معي مثل باقي الروابط */
+        .navbar {
+            background-color: var(--nav-bg) !important;
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+            border-bottom: 1px solid rgba(100, 255, 218, 0.1);
+        }
+        
+        .navbar.scrolled {
+            padding: 15px 0;
+            box-shadow: var(--shadow);
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-color) !important;
+        }
+        
+        .navbar-brand i {
+            margin-left: 10px;
+        }
+        
+        /* تصميم روابط الهيدر */
+        .nav-link {
+            color: var(--text-primary) !important;
+            font-weight: 500;
+            margin: 0 5px;
+            padding: 10px 15px !important;
+            position: relative;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+        
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--accent-color) !important;
+        }
+        
+        /* تأثير الخط السفلي للروابط */
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--accent-color);
+            bottom: 5px;
+            right: 15px;
+            transition: var(--transition);
+            border-radius: 1px;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: calc(100% - 30px);
+        }
+        
+        /* قسم الهيرو - الصفحة الرئيسية */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 150px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(100, 255, 218, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(79, 172, 254, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+        
+        .typewriter-container {
+            min-height: 80px;
+            margin-bottom: 20px;
+        }
+        
+        .hero-greeting {
+            color: var(--accent-color);
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            display: block;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .hero-name {
+            font-size: 4.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            line-height: 1.1;
+            min-height: 120px;
+        }
+        
+        .hero-name span {
+            color: var(--accent-color);
+            position: relative;
+        }
+        
+        .hero-name .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1em;
+            background-color: var(--accent-color);
+            margin-right: 2px;
+            animation: blink 1s infinite;
+            vertical-align: middle;
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        
+        .hero-title {
+            font-size: 2.5rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+        
+        .hero-description {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+            padding: 0 20px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+        
+        /* الأزرار */
+        .btn-primary-custom {
+            background: transparent;
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+            padding: 15px 40px;
+            border-radius: 5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            font-size: 1.1rem;
+        }
+        
+        .btn-primary-custom:hover {
+            background: rgba(100, 255, 218, 0.1);
+            transform: translateY(-5px);
+            color: var(--accent-color);
+            box-shadow: 0 10px 20px rgba(100, 255, 218, 0.2);
+        }
+        
+        .btn-secondary-custom {
+            background: var(--card-bg);
+            border: 2px solid var(--text-secondary);
+            color: var(--text-primary);
+            padding: 15px 40px;
+            border-radius: 5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+        
+        .btn-secondary-custom:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-5px);
+            color: var(--accent-color);
+            box-shadow: 0 10px 20px rgba(100, 255, 218, 0.1);
+        }
+        
+        /* القسم الثاني - دعوة للعمل */
+        .cta-section {
+            padding: 120px 0;
+            background: var(--secondary-color);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 80%, rgba(100, 255, 218, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 90% 40%, rgba(79, 172, 254, 0.05) 0%, transparent 50%);
+            z-index: -1;
+        }
+        
+        .section-title {
+            color: var(--text-primary);
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: var(--gradient-primary);
+            bottom: -15px;
+            right: 50%;
+            transform: translateX(50%);
+            border-radius: 2px;
+        }
+        
+        .cta-text {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 50px;
+            line-height: 1.8;
+        }
+        
+        /* الخدمات البسيطة */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+        
+        .service-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+            box-shadow: var(--shadow);
+        }
+        
+        .service-icon {
+            font-size: 3.5rem;
+            color: var(--accent-color);
+            margin-bottom: 25px;
+        }
+        
+        .service-card h3 {
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .service-card p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+        
+        /* الفوتر */
+        footer {
+            background: var(--nav-bg);
+            padding: 80px 0 30px;
+            border-top: 1px solid rgba(100, 255, 218, 0.1);
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 25px;
+            display: block;
+            text-decoration: none;
+        }
+        
+        .footer-text {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(100, 255, 218, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        
+        .social-icon:hover {
+            background: var(--accent-color);
+            color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+        
+        .footer-links h5 {
+            color: var(--text-primary);
+            margin-bottom: 25px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-color);
+            padding-right: 10px;
+        }
+        
+        .copyright {
+            text-align: center;
+            color: var(--text-secondary);
+            padding-top: 40px;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+        
+        /* تصميم متجاوب */
+        @media (max-width: 1200px) {
+            .hero-name {
+                font-size: 4rem;
+            }
+            
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .hero-name {
+                font-size: 3.5rem;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .hero-description {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .navbar-brand {
+                font-size: 1.6rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-name {
+                font-size: 3rem;
+                min-height: 100px;
+            }
+            
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            
+            .hero-description {
+                font-size: 1.1rem;
+                padding: 0 15px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-primary-custom,
+            .btn-secondary-custom {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+            
+            .navbar-collapse {
+                background: var(--nav-bg);
+                padding: 20px;
+                border-radius: 10px;
+                margin-top: 10px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-name {
+                font-size: 2.5rem;
+            }
+            
+            .hero-title {
+                font-size: 1.6rem;
+            }
+            
+            .hero-greeting {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .service-card {
+                padding: 30px 20px;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 400px) {
+            .hero-name {
+                font-size: 2rem;
+            }
+            
+            .hero-title {
+                font-size: 1.4rem;
+            }
+            
+            .btn-primary-custom,
+            .btn-secondary-custom {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+        }
+        
+        /* تأثيرات إضافية */
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        /* مؤشر التمرير */
+        .scroll-indicator {
+            margin-top: 40px;
+        }
+        
+        .scroll-indicator a {
+            color: var(--accent-color);
+            text-decoration: none;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر مع زر تواصل معي طبيعي -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-code"></i> mrx
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="profile.html">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="skills.html">مهاراتي التقنية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="conttact.html">تواصل معي</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- الصفحة الرئيسية -->
+    <section id="home" class="hero-section">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-greeting">مرحباً، أنا</span>
+                
+                <div class="typewriter-container">
+                    <h1 class="hero-name" id="typewriter-text">
+                        <!-- سيتم كتابة النص هنا بالجافاسكريبت -->
+                    </h1>
+                </div>
+                
+                <h2 class="hero-title">
+                    <span style="color: var(--accent-color);">مطور ويب إبداعي</span> محترف
+                </h2>
+                
+                <p class="hero-description">
+                    أبدع في تحويل الأفكار إلى واقع رقمي استثنائي. مع شغف للابتكار وتفانٍ في التفاصيل، 
+                    أصمم وأطور حلول ويب تجمع بين الجمال البصري والأداء الفائق لتجربة مستخدم لا تُنسى.
+                </p>
+                
+                <div class="hero-buttons">
+                    <a href="#services" class="btn-primary-custom pulse">
+                        <i class="fas fa-rocket me-2"></i>
+                        اكتشف خدماتي
+                    </a>
+                    <a href="skills.html" class="btn-secondary-custom">
+                        <i class="fas fa-code me-2"></i>
+                        مهاراتي التقنية
+                    </a>
+                </div>
+                
+                <!-- مؤشر التمرير -->
+                <div class="scroll-indicator">
+                    <a href="#services">
+                        <i class="fas fa-chevron-down fa-2x floating"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الخدمات -->
+    <section id="services" class="cta-section">
+        <div class="cta-bg"></div>
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title">ماذا أقدم لك؟</h2>
+                <p class="cta-text">
+                    كخبير في تطوير الويب، أقدم حلولاً شاملة تغطي كل ما تحتاجه 
+                    لتحويل فكرتك إلى منصة رقمية ناجحة
+                </p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>تطوير الويب المتكامل</h3>
+                    <p>
+                        بناء تطبيقات ويب كاملة من البداية إلى النهاية، 
+                        مع التركيز على الأداء والأمان وقابلية التوسع.
+                    </p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>تصميم متجاوب</h3>
+                    <p>
+                        تصميمات تتفوق على جميع الأجهزة والشاشات، 
+                        مع تجربة مستخدم سلسة وجذابة على كل منصة.
+                    </p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>حلول سريعة وآمنة</h3>
+                    <p>
+                        تطبيقات سريعة التحميل، مؤمنة ضد التهديدات، 
+                        ومصممة لتحقيق أفضل أداء في ظروف الاستخدام المختلفة.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التواصل -->
+    <section id="contact" class="cta-section" style="padding-top: 0;">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title">لنبدأ مشروعك معاً</h2>
+                <p class="cta-text">
+                    لنتحدث عن فكرتك ونعمل معاً لتحويلها إلى واقع ملموس
+                </p>
+                
+                <div class="mt-5">
+                    <a href="conttact.html" class="btn-primary-custom" style="padding: 18px 50px; font-size: 1.2rem;">
+                        <i class="fas fa-paper-plane me-2"></i>
+                        تواصل معي الآن
+                    </a>
+                </div>
+                
+                <div class="row mt-5 pt-5">
+                    <div class="col-md-4 mb-4">
+                        <div class="service-card">
+                            <i class="fas fa-envelope fa-2x service-icon"></i>
+                            <h4>البريد الإلكتروني</h4>
+                            <p>yousefelmahdy.code@gmail.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="service-card">
+                            <i class="fas fa-phone fa-2x service-icon"></i>
+                            <h4>الهاتف</h4>
+                            <p>01140824697</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="service-card">
+                            <i class="fas fa-map-marker-alt fa-2x service-icon"></i>
+                            <h4>الموقع</h4>
+                            <p>القاهرة، حلوان</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-5">
+                    <a href="#" class="footer-logo">
+                        <i class="fas fa-code me-2"></i>يوسف المهدي
+                    </a>
+                    <p class="footer-text">
+                        مطور ويب إبداعي يبني حلولاً رقمية استثنائية. 
+                        شغفي يكمن في تحويل الأفكار إلى تجارب ويب مذهلة.
+                    </p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-codepen"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-5">
+                    <div class="footer-links">
+                        <h5>روابط سريعة</h5>
+                        <ul>
+                            <li><a href="profile.html">الرئيسية</a></li>
+                            <li><a href="skills.html">مهاراتي التقنية</a></li>
+                            <li><a href="#contact">تواصل معي</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-5">
+                    <div class="footer-links">
+                        <h5>معلومات الاتصال</h5>
+                        <ul>
+                            <li><i class="fas fa-envelope me-2"></i>yousefelmahdy.code@gmail.com</li>
+                            <li><i class="fas fa-phone me-2"></i>01140824697</li>
+                            <li><i class="fas fa-map-marker-alt me-2"></i>القاهرة، حلوان</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2026 يوسف المهدي. كل الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // تأثير كتابة الاسم عند فتح الموقع
+        document.addEventListener('DOMContentLoaded', function() {
+            const typewriterText = document.getElementById('typewriter-text');
+            const name = "المبرمج يوسف المهدي";
+            const cursor = '<span class="cursor"></span>';
+            
+            // إضافة مؤشر الكتابة
+            typewriterText.innerHTML = cursor;
+            
+            let i = 0;
+            const typingSpeed = 200; // سرعة الكتابة بالملي ثانية
+            
+            function typeWriter() {
+                if (i < name.length) {
+                    // إزالة المؤشر المؤقت
+                    const tempCursor = typewriterText.querySelector('.cursor');
+                    if (tempCursor) tempCursor.remove();
+                    
+                    // إضافة الحرف الجديد والمؤشر
+                    typewriterText.innerHTML = name.substring(0, i + 1) + cursor;
+                    i++;
+                    
+                    // استمرار الكتابة
+                    setTimeout(typeWriter, typingSpeed);
+                } else {
+                    // عندما تكتمل الكتابة، نترك المؤشر يظل يومض
+                    setTimeout(() => {
+                        const cursorEl = typewriterText.querySelector('.cursor');
+                        if (cursorEl) {
+                            cursorEl.style.animation = 'blink 1s infinite';
+                        }
+                    }, 500);
+                }
+            }
+            
+            // بدء الكتابة بعد تأخير قصير
+            setTimeout(typeWriter, 800);
+            
+            // إدارة الهيدر عند التمرير
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+                
+                // تحديث الروابط النشطة
+                updateActiveNav();
+            });
+            
+            // تحديث الروابط النشطة
+            function updateActiveNav() {
+                const sections = document.querySelectorAll('section[id]');
+                const navLinks = document.querySelectorAll('.nav-link');
+                
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (window.scrollY >= (sectionTop - 150)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+            
+            // التنقل السلس
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if(href !== '#' && href.startsWith('#')) {
+                        e.preventDefault();
+                        const targetElement = document.querySelector(href);
+                        if(targetElement) {
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 80,
+                                behavior: 'smooth'
+                            });
+                            
+                            // تحديث الرابط النشط
+                            document.querySelectorAll('.nav-link').forEach(link => {
+                                link.classList.remove('active');
+                            });
+                            this.classList.add('active');
+                        }
+                    }
+                });
+            });
+            
+            // تأثير التمرير للأسفل
+            document.querySelector('.scroll-indicator a').addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector('#services');
+                if(target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+            
+            // تأثيرات عند تحميل الصفحة
+            const heroContent = document.querySelector('.hero-content');
+            heroContent.style.opacity = '0';
+            heroContent.style.transform = 'translateY(30px)';
+            
+            setTimeout(() => {
+                heroContent.style.transition = 'opacity 1s ease, transform 1s ease';
+                heroContent.style.opacity = '1';
+                heroContent.style.transform = 'translateY(0)';
+            }, 100);
+            
+            // دالة لعرض سنة حقوق النشر الحالية
+            const yearSpan = document.querySelector('.copyright p');
+            if (yearSpan) {
+                const currentYear = new Date().getFullYear();
+                yearSpan.innerHTML = yearSpan.innerHTML.replace('2023', currentYear);
+            }
+        });
+    </script>
+</body>
+</html>
